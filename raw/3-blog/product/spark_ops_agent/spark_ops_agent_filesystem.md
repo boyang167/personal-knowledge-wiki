@@ -9,12 +9,13 @@ featured: false
 draft: false
 ---
 
-> **系列**：产品定位见 [SparkOps Agent · 产品说明](/blog/product/spark_ops_agent/spark_ops_agent_product/)；控制面技术实现见 [SparkOps Agent · 技术方案](/blog/product/spark_ops_agent/spark_ops_agent_tech/)。本篇是文件系统的下一代架构设计。
+> **系列**：产品定位见 [SparkOps Agent · 产品说明](/blog/product/spark_ops_agent/spark_ops_agent_product/)；控制面技术实现见 [SparkOps Agent · 技术方案](/blog/product/spark_ops_agent/spark_ops_agent_tech/)；日常操作见 [SparkOps Agent 使用文档](https://boyang167.github.io/SparkOpsDoc/)。本篇是文件系统的下一代架构设计。
 
 | 项目 | 内容 |
 |------|------|
 | **产品名称** | SparkOps Agent |
 | **模块名称** | Enterprise Unified File Infrastructure（企业级统一文件基础设施） |
+| **使用文档** | [SparkOps Agent 用户使用手册](https://boyang167.github.io/SparkOpsDoc/) |
 | **源码仓库** | [github.com/boyang167/SparkOpsAgent](https://github.com/boyang167/SparkOpsAgent) |
 | **许可证** | Apache License 2.0 |
 | **文档版本** | v1.0 |

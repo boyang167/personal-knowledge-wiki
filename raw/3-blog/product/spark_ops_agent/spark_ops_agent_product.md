@@ -9,11 +9,12 @@ featured: true
 draft: false
 ---
 
-> **系列**：本篇为产品说明；技术实现见 [SparkOps Agent · 技术方案](/blog/product/spark_ops_agent/spark_ops_agent_tech/)。
+> **系列**：本篇为产品说明；日常操作见 [SparkOps Agent 使用文档](https://boyang167.github.io/SparkOpsDoc/)；技术实现见 [SparkOps Agent · 技术方案](/blog/product/spark_ops_agent/spark_ops_agent_tech/)。
 
 | 项目 | 内容 |
 |------|------|
 | **产品名称** | SparkOps Agent |
+| **使用文档** | [SparkOps Agent 用户使用手册](https://boyang167.github.io/SparkOpsDoc/) |
 | **源码仓库** | [github.com/boyang167/SparkOpsAgent](https://github.com/boyang167/SparkOpsAgent) |
 | **许可证** | Apache License 2.0 |
 | **文档版本** | v1.1 |
@@ -285,7 +286,7 @@ flowchart TB
 
 Kubernetes 插件（模块开关 `plugin:kubernetes`）是工作空间内的**全集群运维控制台**。集群凭证由平台统一托管；插件只使用已经登记、并且已经授权给当前工作空间的集群，不另建一套 kubeconfig 账本。
 
-逐步操作见 SparkOps 仓库 `docs/用户使用手册.md` 第 9 章；角色与 API 对照见 `docs/privilege_k8s.md`。
+逐步操作见 [SparkOps Agent 使用文档 · Kubernetes 插件](https://boyang167.github.io/SparkOpsDoc/guide/08-kubernetes-plugin/)；角色与 API 对照见 `docs/privilege_k8s.md`。
 
 ### 8.0 插件在控制面中的位置
 

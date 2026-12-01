@@ -9,12 +9,13 @@ featured: false
 draft: false
 ---
 
-> **系列**：产品定位与用户旅程见 [SparkOps Agent · 产品说明](/blog/product/spark_ops_agent/spark_ops_agent_product/)。
+> **系列**：产品定位与用户旅程见 [SparkOps Agent · 产品说明](/blog/product/spark_ops_agent/spark_ops_agent_product/)；日常操作见 [SparkOps Agent 使用文档](https://boyang167.github.io/SparkOpsDoc/)。
 
 
 | 项目 | 内容 |
 |------|------|
 | **产品名称** | SparkOps Agent |
+| **使用文档** | [SparkOps Agent 用户使用手册](https://boyang167.github.io/SparkOpsDoc/) |
 | **源码仓库** | [github.com/boyang167/SparkOpsAgent](https://github.com/boyang167/SparkOpsAgent) |
 | **许可证** | Apache License 2.0 |
 | **文档版本** | v1.3 |
