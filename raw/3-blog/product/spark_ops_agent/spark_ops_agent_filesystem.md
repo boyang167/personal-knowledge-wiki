@@ -25,155 +25,6 @@ draft: false
 | **定位** | 独立基础设施模块，服务于 Agent、Workflow、Knowledge、Data Platform |
 
 ---
-文件系统是一个独立的基础设施模块
-
-Filse as a Resource (将文件提升为平台一级资源（First-Class Resource）。)
-
-不只是一个路径，而是具有：
-  - 唯一身份。
-  - 资源所有权。
-  - 版本历史。
-  - 生命周期。
-  - 权限策略。
-  - 访问记录。
-  - 业务关联关系。
-
-
-
-Feature:
-1. 统一存储抽象： 屏蔽本地存储，NFS，COS，Azure Blos ,OSS 等底层存储差异
-2. 多租户资源隔离： 支持Tenant，Workspace, User 多层级的文件资源管理和权限控制
-3. 统一文件访问： 为系统内部的Agent, Workflow,Knowledge base, Project 等模块提供统一的文件访问接口
-4. 存储资源治理： 管理存储配额，生命周期，文件版本，审计和回收
-5. 高性能文件传输： 支持浏览器上传，分片上传，断电续传,SFTP , 服务端导入
-
-File Management Portal 
-  1. File Management 
-    上传，下载，移动，复制，搜索
-  2. 目录管理
-    目录树，虚拟目录，挂载目录
-  3. 权限管理
-    Tenant, Workspace,User ,Role ,ACL
-  4. 存储管理
-    Local, NFSm COS, OSS , Azure 
-  5. 文件传输
-    分片，断电续传，SFTP, 批量导入
-  6. 文件版本
-    版本历史，恢复，文件校验
-  7. 审计管理
-    操作日志，访问日志，审计追踪
-  8. 配额管理
-    容量，文件数量，上传限制
-  9. 生命周期
-    归档，过期，回收站，自动清理
-  10. 开放接口
-    Rest API ,SDK ,内部服务集成
-
-
-这是用户直接使用的功能层。
-功能	详细需求	优先级
-文件上传	单文件、多文件、文件夹上传	P0
-文件下载	单文件、批量下载、打包下载	P0
-目录创建	新建、嵌套目录、目录树	P0
-文件移动	跨目录移动	P0
-文件复制	同存储、跨存储复制	P0
-文件重命名	文件和目录重命名	P0
-文件删除	软删除、永久删除	P0
-文件搜索	文件名、类型、路径、创建人	P0
-文件预览	PDF、图片、文本、Office	P1
-文件分享	内部用户、Workspace、临时分享链接	P1
-批量操作	批量移动、删除、下载	P1
-文件收藏	收藏、最近访问、最近修改	P2
-
-建议增加几个基础能力：
-- 文件类型识别：MIME Type、扩展名、文件大小。
-- 文件完整性：MD5 / SHA-256。
-- 文件唯一标识：每个文件拥有全局唯一 file_id。
-- 文件夹唯一标识：目录使用 folder_id，而不是仅靠路径识别。
-- 文件元数据：创建人、修改人、创建时间、修改时间、来源、所属租户等。
-- 并发控制：避免多人同时修改造成数据覆盖。
-
-
-                 Enterprise Applications
-                           │
-       ┌───────────────────┼──────────────────┐
-       │                   │                  │
-    Agent              Workflow           Knowledge
-       │                   │                  │
-       └───────────────────┼──────────────────┘
-                           │
-                 Unified File API
-                           │
-              Unified File Infrastructure
-                           │
-      ┌────────────────────┼────────────────────┐
-      │                    │                    │
-  Control Plane       Data Plane          Governance Plane
-      │                    │                    │
-  Namespace            Transfer             IAM / Policy
-  Metadata              Storage I/O          Audit
-  Mount                 Preview              Quota
-  Placement             Gateway              Lifecycle
-      │                    │                    │
-      └────────────────────┼────────────────────┘
-                           │
-                  Storage Abstraction
-                           │
-      ┌────────────┬───────┼──────────┬────────────┐
-      │            │       │          │            │
-    Local         NFS     COS        OSS       Azure/S3
-
-
-
-1. Control Plane：控制面
-负责管理文件系统的逻辑资源。
-- Namespace：文件和目录空间。
-- Metadata：文件元数据、目录结构、版本。
-- Mount Manager：逻辑路径与存储映射。
-- Storage Registry：存储资源注册。
-- Placement Engine：文件存储位置选择。
-- Resource Manager：租户和 Workspace 资源管理。
-
-2. Data Plane：数据面
-负责实际文件数据的传输和操作。
-- Upload Engine
-- Download Engine
-- Multipart Transfer
-- Storage Gateway
-- SFTP Gateway
-- File Preview
-- File Conversion
-- Checksum Verification
-
-3. Governance Plane：治理面
-负责企业级资源治理。
-- IAM / RBAC / ABAC
-- Resource ACL
-- Storage Quota
-- Audit
-- Data Classification
-- Lifecycle Policy
-- Retention Policy
-- Security Scan
-
-
-Storage Fabric:
-  Storage Pool : Default
-    系统默认存储池： Local FileSystem
-  Storage Pool : Enterprise Shared
-    企业共享存储池：NFS + Tencent Cos 
-  Storage Pool: Archve
-    长期归档存储池： Cos ,oss 
-
-Scope	Storage Pool	策略
-System	Default	系统默认
-Tenant A	Enterprise Shared	企业共享
-Workspace A	High Performance	高性能存储
-Workspace B	Archive	归档存储
-User A	Default	个人空间
-
-
-
 
 ## 修订记录
 
@@ -182,10 +33,6 @@ User A	Default	个人空间
 | v1.0 | 2026-11-15 | 首版：整理统一文件基础设施架构设计 |
 
 ---
-
-
-
-
 
 ## 摘要
 
@@ -208,13 +55,82 @@ User A	Default	个人空间
 
 ---
 
+## 产品能力
+
+文件系统是一个独立的基础设施模块。**File as a Resource**：把文件提升为平台一级资源（First-Class Resource）。它不只是一条路径，而是同时具有：
+
+- 唯一身份
+- 资源所有权
+- 版本历史
+- 生命周期
+- 权限策略
+- 访问记录
+- 业务关联关系
+
+### 五项能力
+
+| 能力 | 说明 |
+|------|------|
+| **统一存储抽象** | 屏蔽 Local、NFS、COS、OSS、Azure Blob 等底层存储差异 |
+| **多租户资源隔离** | 支持 Tenant、Workspace、User 多层级的文件资源管理与权限控制 |
+| **统一文件访问** | 为 Agent、Workflow、Knowledge Base、Project 等模块提供统一的文件访问接口 |
+| **存储资源治理** | 管理存储配额、生命周期、文件版本、审计与回收 |
+| **高性能文件传输** | 支持浏览器上传、分片上传、断点续传、SFTP 与服务端导入 |
+
+### File Management Portal
+
+这是用户直接使用的功能层。
+
+| 模块 | 能力 |
+|------|------|
+| 文件管理 | 上传、下载、移动、复制、搜索 |
+| 目录管理 | 目录树、虚拟目录、挂载目录 |
+| 权限管理 | Tenant、Workspace、User、Role、ACL |
+| 存储管理 | Local、NFS、COS、OSS、Azure |
+| 文件传输 | 分片、断点续传、SFTP、批量导入 |
+| 文件版本 | 版本历史、恢复、文件校验 |
+| 审计管理 | 操作日志、访问日志、审计追踪 |
+| 配额管理 | 容量、文件数量、上传限制 |
+| 生命周期 | 归档、过期、回收站、自动清理 |
+| 开放接口 | REST API、SDK、内部服务集成 |
+
+### 功能需求
+
+| 功能 | 详细需求 | 优先级 |
+|------|----------|--------|
+| 文件上传 | 单文件、多文件、文件夹上传 | P0 |
+| 文件下载 | 单文件、批量下载、打包下载 | P0 |
+| 目录创建 | 新建、嵌套目录、目录树 | P0 |
+| 文件移动 | 跨目录移动 | P0 |
+| 文件复制 | 同存储、跨存储复制 | P0 |
+| 文件重命名 | 文件和目录重命名 | P0 |
+| 文件删除 | 软删除、永久删除 | P0 |
+| 文件搜索 | 文件名、类型、路径、创建人 | P0 |
+| 文件预览 | PDF、图片、文本、Office | P1 |
+| 文件分享 | 内部用户、Workspace、临时分享链接 | P1 |
+| 批量操作 | 批量移动、删除、下载 | P1 |
+| 文件收藏 | 收藏、最近访问、最近修改 | P2 |
+
+### 基础能力
+
+建议同时补齐：
+
+- **文件类型识别**：MIME Type、扩展名、文件大小。
+- **文件完整性**：MD5 / SHA-256。
+- **文件唯一标识**：每个文件拥有全局唯一 `file_id`。
+- **文件夹唯一标识**：目录使用 `folder_id`，而不是仅靠路径识别。
+- **文件元数据**：创建人、修改人、创建时间、修改时间、来源、所属租户等。
+- **并发控制**：避免多人同时修改造成数据覆盖。
+
+---
+
 ## 1. 文档目的与阅读路径
 
 本文回答文件系统 **怎么拆、对象怎么建模、存储和权限怎么编排、第一版做到哪**。产品说明回答平台做什么；技术方案回答现有控制面怎么搭。本文是文件系统模块的目标架构。
 
 | 读者 | 建议章节 |
 |------|----------|
-| 产品 / 业务 | 摘要 · §2 · §13 · §14 |
+| 产品 / 业务 | 摘要 · 产品能力 · §2 · §13 · §14 |
 | 架构师 | §3–§6 · §10 · §15 |
 | 后端 | §6–§11 |
 | 安全 / 合规 | §7–§8 · §11.1–§11.3 · §13.4 |
@@ -239,28 +155,34 @@ User A	Default	个人空间
 传统网盘把「文件管理」直接落到某一个 Storage Provider。目标架构把应用、统一 API、三平面和存储抽象分开。
 
 ```text
-Enterprise Applications
-          │
-   ┌──────┼──────────┐
-   │      │          │
- Agent  Workflow  Knowledge
-   │      │          │
-   └──────┼──────────┘
-          │
-   Unified File API
-          │
-Unified File Infrastructure
-          │
-   ┌──────┼──────────────┐
-   │      │              │
-Control  Data      Governance
- Plane   Plane         Plane
-   │      │              │
-   └──────┼──────────────┘
-          │
-  Storage Abstraction
-          │
- Local · NFS · COS · OSS · Azure/S3
+                 Enterprise Applications
+                           │
+       ┌───────────────────┼──────────────────┐
+       │                   │                  │
+    Agent              Workflow           Knowledge
+       │                   │                  │
+       └───────────────────┼──────────────────┘
+                           │
+                 Unified File API
+                           │
+              Unified File Infrastructure
+                           │
+      ┌────────────────────┼────────────────────┐
+      │                    │                    │
+  Control Plane       Data Plane          Governance Plane
+      │                    │                    │
+  Namespace            Transfer             IAM / Policy
+  Metadata             Storage I/O          Audit
+  Mount                Preview              Quota
+  Placement            Gateway              Lifecycle
+      │                    │                    │
+      └────────────────────┼────────────────────┘
+                           │
+                  Storage Abstraction
+                           │
+      ┌────────────┬───────┼──────────┬────────────┐
+      │            │       │          │            │
+    Local         NFS      COS       OSS        Azure/S3
 ```
 
 同一套设施同时服务：
@@ -1007,41 +929,48 @@ unified-file-infrastructure/
 | Artifact | 一次 Agent 或 Workflow 运行产生的输入、中间结果或输出 |
 | IAM | Identity and Access Management |
 
+---
+
+## 附录：逻辑架构与实现对照
 
 逻辑文件系统与物理存储解耦：
-上层是租户/工作区/用户可理解的命名空间与目录树；
-中间是文件对象（节点、版本、blob）；
-底层是 Provider 上的存储对象。
-放置、配额、权限、生命周期由策略驱动，传输经独立数据面网关完成
+
+- 上层是租户、工作区、用户可理解的命名空间与目录树。
+- 中间是文件对象：节点、版本、Blob。
+- 底层是 Provider 上的存储对象。
+
+放置、配额、权限、生命周期由策略驱动，传输经独立数据面网关完成。
+
+```mermaid
 flowchart TB
-  subgraph apps [消费方]
-    Web[Web 文件中心]
-    Agent[Agent / Workflow / Knowledge]
+  subgraph apps ["消费方"]
+    Web["Web 文件中心"]
+    Agent["Agent / Workflow / Knowledge"]
   end
-  subgraph api [统一文件 API]
+  subgraph api ["统一文件 API"]
     WS["/api/v1/workspaces/:wsId/*"]
     Gov["/api/v1/filesystem/*"]
     Int["内部: Gateway / SFTP"]
   end
-  subgraph planes [三 Plane — 产品/逻辑划分]
-    CP[Control Plane]
-    DP[Data Plane]
-    GP[Governance Plane]
+  subgraph planes ["三 Plane：产品与逻辑划分"]
+    CP["Control Plane"]
+    DP["Data Plane"]
+    GP["Governance Plane"]
   end
-  subgraph domain [领域核心]
-    NS[Namespace + Node 树]
-    FO[File: Revision + Blob]
-    SO[Storage: Provider + Replica]
+  subgraph domain ["领域核心"]
+    NS["Namespace + Node 树"]
+    FO["File: Revision + Blob"]
+    SO["Storage: Provider + Replica"]
   end
-  subgraph fabric [Storage Fabric]
-    PE[Placement Engine]
-    Pool[Pool + Binding]
-    RC[Runtime Catalog]
+  subgraph fabric ["Storage Fabric"]
+    PE["Placement Engine"]
+    Pool["Pool + Binding"]
+    RC["Runtime Catalog"]
   end
-  subgraph backends [物理后端]
-    Local[LOCAL]
-    S3[S3 兼容]
-    NFS[NFS 规划中]
+  subgraph backends ["物理后端"]
+    Local["LOCAL"]
+    S3["S3 兼容"]
+    NFS["NFS 规划中"]
   end
   apps --> api
   api --> planes
@@ -1054,13 +983,12 @@ flowchart TB
   RC --> backends
   FO --> SO
   NS --> FO
+```
 
-设计文档概念	实现重心（后端包）
-Control Plane
-Namespace、Metadata、Mount/Binding、Provider/Pool、Placement
-Data Plane
-Transfer、Gateway 8082、Multipart、Verify/Commit、Preview
-Governance Plane
-Resource 授权、Grant/共享审批、Quota、Audit、分类
-前端用 DATA / CONTROL / GOVERNANCE 三个 Plane 路由（/files/data|control|governance），与上表一一对应，不是三套独立服务，而是同一 filesystem 模块按职责划分的界面与 API 分组。
+| 设计概念 | 实现重心（后端包） |
+|----------|-------------------|
+| **Control Plane** | Namespace、Metadata、Mount / Binding、Provider / Pool、Placement |
+| **Data Plane** | Transfer、Gateway（8082）、Multipart、Verify / Commit、Preview |
+| **Governance Plane** | Resource 授权、Grant / 共享审批、Quota、Audit、分类 |
 
+前端用 DATA / CONTROL / GOVERNANCE 三个 Plane 路由（`/files/data`、`/files/control`、`/files/governance`），与上表一一对应。这不是三套独立服务，而是同一 filesystem 模块按职责划分的界面与 API 分组。
